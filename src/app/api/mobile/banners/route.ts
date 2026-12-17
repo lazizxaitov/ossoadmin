@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { readBanners, withPublicUrl } from "@/lib/banner-store";
+import { publicOrigin } from "@/lib/public-origin";
 
 export async function GET(request: Request) {
-  const origin = new URL(request.url).origin;
+  const origin = publicOrigin();
   const now = Date.now();
   const banners = (await readBanners())
     .filter((banner) => banner.active && (!banner.startsAt || new Date(banner.startsAt).getTime() <= now) && (!banner.endsAt || new Date(banner.endsAt).getTime() >= now))
